@@ -212,8 +212,9 @@ with tab_insights:
     if p is not None:
         st.caption(f"This prospect: income {INCOME_LABELS[p['income']]}, "
                    f"{EDUCATION_LABELS[p['education']]}, age {p['age']} ({p_band}).")
-
-    st.caption("CONCLUSION")
+    st.subheader("CONCLUSION")
+    st.caption("Average percent Change in probability by demographic variable")
+    
     #avg proportion change
     prob_ame = model.predict_proba(X_test)[:,1]
     ame = np.mean(prob_ame * (1 - prob_ame)) * model.coef_[0]
