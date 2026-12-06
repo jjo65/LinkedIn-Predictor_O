@@ -8,27 +8,27 @@ from sklearn.metrics import precision_score, recall_score
 st.set_page_config(page_title="LinkedIn User Predictor", layout="wide")
 
 INCOME_LABELS = {
-    "1: Less than $10,000",
-    "2: $10,000 to under $20,000",
-    "3: $20,000 to under $30,000",
-    "4: $30,000 to under $40,000",
-    "5: $40,000 to under $50,000",
-    "6: $50,000 to under $75,000",
-    "7: $75,000 to under $100,000",
-    "8: $100,000 to under $150,000",
-    "9: $150,000 or more",
+    1: "1: Less than $10,000",
+    2: "2: $10,000 to under $20,000",
+    3: "3: $20,000 to under $30,000",
+    4: "4: $30,000 to under $40,000",
+    5: "5: $40,000 to under $50,000",
+    6: "6: $50,000 to under $75,000",
+    7: "7: $75,000 to under $100,000",
+    8: "8: $100,000 to under $150,000",
+    9: "9: $150,000 or more",
 }
 
 
 EDUCATION_LABELS = {
-    "1: Less than high school",
-    "2: High school incomplete",
-    "3: High school graduate",
-    "4: Some college, no degree",
-    "5: Two-year associate degree",
-    "6: Bachelor's degree",
-    "7: Some postgraduate schooling",
-    "8: Postgraduate degree",
+    1: "1: Less than high school",
+    2: "2: High school incomplete",
+    3: "3: High school graduate",
+    4: "4: Some college, no degree",
+    5: "5: Two-year associate degree",
+    6: "6: Bachelor's degree",
+    7: "7: Some postgraduate schooling",
+    8: "8: Postgraduate degree",
 }
 
 #data cleaning
