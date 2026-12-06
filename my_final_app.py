@@ -213,8 +213,8 @@ with tab_insights:
         st.caption(f"This prospect: income {INCOME_LABELS[p['income']]}, "
                    f"{EDUCATION_LABELS[p['education']]}, age {p['age']} ({p_band}).")
     st.subheader("CONCLUSION")
-    st.caption("Average percent Change in probability by demographic variable")
-    
+    st.caption("Average percentage point change in predicted probability for a one unit increase (holding all othe factors fixed)")
+
     #avg proportion change
     prob_ame = model.predict_proba(X_test)[:,1]
     ame = np.mean(prob_ame * (1 - prob_ame)) * model.coef_[0]
