@@ -215,13 +215,15 @@ with tab_insights:
 
     st.caption("CONCLUSION")
     #avg proportion change
-    ame = np.mean(prob * (1 - prob)) * model.coef_[0]
-    ame_df = st.dataframe({
+    prob_ame = model.predict_proba(X_test)[:,1]
+    ame = np.mean(prob_ame * (1 - prob_ame)) * model.coef_[0]
+    ame_df = pd.DataFrame({
         "Feature": X_test.columns,
         "Average_Marginal_Effect": ame,
-        "Percent change": ame*100
+        "Percent change": (ame*100).round(2)
     })
-
+    st.dataframe(ame_df, hide_index=True)
+    
 ##SIDEBAR:
     with st.sidebar:
         if p is not None:
