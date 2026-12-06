@@ -87,7 +87,7 @@ def build_message(p, prob):
             f"Predicted LinkedIn probability {prob:.0%}. Recommended channel: {channel}.")
 
 #### title of app
-st.title('Linkedin User Predictor')
+st.title('LinkedIn User Predictor')
 st.caption("Marketing Tool: Using just six pieces of information, estimate who is a LinkedIn User")
 st.divider()
 
@@ -213,7 +213,7 @@ with tab_insights:
         st.caption(f"This prospect: income {INCOME_LABELS[p['income']]}, "
                    f"{EDUCATION_LABELS[p['education']]}, age {p['age']} ({p_band}).")
     st.subheader("CONCLUSION")
-    st.caption("Average percentage point change in predicted probability for a one unit increase (holding all othe factors fixed)")
+    st.caption("Average percentage point change in predicted probability for a one unit increase (holding all other factors fixed)")
 
     #avg proportion change
     prob_ame = model.predict_proba(X_test)[:,1]
