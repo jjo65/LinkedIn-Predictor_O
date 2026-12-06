@@ -171,7 +171,7 @@ with tab_insights:
 
     p = st.session_state.get("p")
 
-    # ---- income
+    # income
     inc = ss.groupby("income")["sm_li"].mean()
     st.subheader("LinkedIn use by income level")
     st.bar_chart(pd.DataFrame({
@@ -182,7 +182,7 @@ with tab_insights:
     }), x="Income level", y="Share using LinkedIn", color="Who",
         horizontal=True, sort=False)
 
-    # ---- education
+    # education
     edu = ss.groupby("education")["sm_li"].mean()
     st.subheader("LinkedIn use by education level")
     st.bar_chart(pd.DataFrame({
@@ -193,7 +193,7 @@ with tab_insights:
     }), x="Education level", y="Share using LinkedIn", color="Who",
         horizontal=True, sort=False)
 
-    # ---- age
+    # age
     bands = pd.cut(ss["age"], bins=[17, 29, 39, 49, 59, 69, 79, 97],
                    labels=["18-29", "30-39", "40-49", "50-59", "60-69", "70-79", "80+"])
     age_rates = ss.groupby(bands, observed=True)["sm_li"].mean()
@@ -212,6 +212,16 @@ with tab_insights:
     if p is not None:
         st.caption(f"This prospect: income {INCOME_LABELS[p['income']]}, "
                    f"{EDUCATION_LABELS[p['education']]}, age {p['age']} ({p_band}).")
+
+    st.caption("CONCLUSION")
+    #avg proportion change
+    ame = np.mean(prob * (1 - prob)) * model.coef_[0]
+    ame_df = st.dataframe({
+        "Feature": X_test.columns,
+        "Average_Marginal_Effect": ame,
+        "Percent change": ame*100
+    })
+
 ##SIDEBAR:
     with st.sidebar:
         if p is not None:
@@ -233,7 +243,8 @@ with tab_insights:
                 "text/csv"
             )
         else:
-            st.info("Enter a prospect profile to generate a marketing message.")
+            st.info("Enter prospect demographics to generate a marketing message.")
+        
 
 
     st.divider()
